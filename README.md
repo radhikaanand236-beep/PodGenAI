@@ -1,6 +1,15 @@
+
 # 🎙️ PodGen AI
 
+<p align="center">
+  <a href="https://podgen-ai.vercel.app/" target="_blank">
+    <img src="https://img.shields.io/badge/🚀_LIVE_DEMO-Try_PodGen_AI-blue?style=for-the-badge" alt="Live Demo"/>
+  </a>
+</p>
+
 > **AI-powered podcast generation** from topics, URLs, and documents — using Groq (LLaMA 3.3 70B) for ultra-fast inference, RAG for context-aware scripts, and multi-speaker TTS for realistic audio.
+
+**🌐 Live Demo:** [https://podgen-ai.vercel.app/](https://podgen-ai.vercel.app/)
 
 ---
 
@@ -22,25 +31,25 @@
 
 ## 🗂️ Project Structure
 
-```
+```text
 podgen/
 ├── backend/
-│   ├── main.py                 # FastAPI app + lifespan
+│   ├── main.py
 │   ├── api/
-│   │   └── routes.py           # All REST endpoints + SSE
+│   │   └── routes.py
 │   ├── services/
-│   │   ├── pipeline.py         # Orchestration + 3 agents
-│   │   ├── groq_service.py     # LLM: research, script, metadata, scoring
-│   │   ├── rag_service.py      # Chunking, FAISS indexing, retrieval
-│   │   ├── content_extractor.py# URL scraping, PDF/DOCX/TXT parsing
-│   │   ├── tts_service.py      # gTTS / ElevenLabs + pydub merge
-│   │   └── job_manager.py      # Thread-safe concurrent job tracking
+│   │   ├── pipeline.py
+│   │   ├── groq_service.py
+│   │   ├── rag_service.py
+│   │   ├── content_extractor.py
+│   │   ├── tts_service.py
+│   │   └── job_manager.py
 │   ├── requirements.txt
 │   ├── Dockerfile
 │   └── .env.example
 ├── frontend/
 │   ├── src/
-│   │   ├── App.jsx             # Complete React UI (single-file)
+│   │   ├── App.jsx
 │   │   └── main.jsx
 │   ├── index.html
 │   ├── vite.config.js
@@ -48,10 +57,10 @@ podgen/
 │   ├── Dockerfile
 │   └── nginx.conf
 ├── notebooks/
-│   └── pipeline_test.ipynb     # Test each stage independently
-├── audio_output/               # Generated MP3 files
-├── vector_store/               # FAISS index files
-├── data/                       # Uploaded documents
+│   └── pipeline_test.ipynb
+├── audio_output/
+├── vector_store/
+├── data/
 ├── docker-compose.yml
 └── .env.example
 ```
@@ -61,24 +70,21 @@ podgen/
 ## 🚀 Quick Start
 
 ### Prerequisites
+
 - Python 3.10+
 - Node.js 18+
 - [Groq API key](https://console.groq.com) (free tier available)
 - `ffmpeg` for audio merging (`brew install ffmpeg` / `apt install ffmpeg`)
 
----
-
 ### 1. Clone & Configure
 
 ```bash
-git clone https://github.com/yourname/podgen-ai.git
+git clone https://github.com/Rohankashyap5526/podgen-ai.git
 cd podgen-ai
 
 cp .env.example .env
 # Edit .env and add your GROQ_API_KEY
 ```
-
----
 
 ### 2. Backend Setup
 
@@ -90,15 +96,14 @@ source venv/bin/activate        # Windows: venv\Scripts\activate
 
 pip install -r requirements.txt
 
-cp .env.example .env            # Add GROQ_API_KEY here too
+cp .env.example .env
 
 uvicorn main:app --reload --port 8000
 ```
 
 Backend runs at: **http://localhost:8000**
-API docs at: **http://localhost:8000/docs**
 
----
+API docs at: **http://localhost:8000/docs**
 
 ### 3. Frontend Setup
 
@@ -110,19 +115,17 @@ npm run dev
 
 Frontend runs at: **http://localhost:3000**
 
----
-
 ### 4. Docker (Full Stack)
 
 ```bash
 # From project root
-cp .env.example .env            # set GROQ_API_KEY
+cp .env.example .env
 
 docker-compose up --build
 ```
 
 - Frontend → http://localhost:3000
-- Backend  → http://localhost:8000
+- Backend → http://localhost:8000
 - API Docs → http://localhost:8000/docs
 
 ---
@@ -134,27 +137,27 @@ docker-compose up --build
 ```bash
 # From a topic
 curl -X POST http://localhost:8000/api/v1/generate/topic \
-  -H "Content-Type: application/json" \
-  -d '{
-    "topic": "The rise of AI agents",
-    "style": "educational",
-    "audience": "general",
-    "tone": "conversational",
-    "duration_minutes": 10,
-    "host_name": "Alex",
-    "guest_name": "Jordan"
-  }'
+ -H "Content-Type: application/json" \
+ -d '{
+   "topic": "The rise of AI agents",
+   "style": "educational",
+   "audience": "general",
+   "tone": "conversational",
+   "duration_minutes": 10,
+   "host_name": "Alex",
+   "guest_name": "Jordan"
+ }'
 
 # From a URL
 curl -X POST http://localhost:8000/api/v1/generate/url \
-  -H "Content-Type: application/json" \
-  -d '{"url": "https://example.com/article", "style": "debate"}'
+ -H "Content-Type: application/json" \
+ -d '{"url": "https://example.com/article", "style": "debate"}'
 
 # From a document
 curl -X POST http://localhost:8000/api/v1/generate/document \
-  -F "file=@paper.pdf" \
-  -F "style=storytelling" \
-  -F "duration_minutes=15"
+ -F "file=@paper.pdf" \
+ -F "style=storytelling" \
+ -F "duration_minutes=15"
 ```
 
 ### Track Progress
@@ -172,8 +175,8 @@ curl -N http://localhost:8000/api/v1/stream/{job_id}
 ```bash
 # Update script before audio generation
 curl -X PUT http://localhost:8000/api/v1/job/script \
-  -H "Content-Type: application/json" \
-  -d '{"job_id": "...", "script": "HOST: Updated line...\nGUEST: ..."}'
+ -H "Content-Type: application/json" \
+ -d '{"job_id": "...", "script": "HOST: Updated line...\nGUEST: ..."}'
 
 # Cancel a running job
 curl -X DELETE http://localhost:8000/api/v1/job/{job_id}
@@ -183,40 +186,40 @@ curl -X DELETE http://localhost:8000/api/v1/job/{job_id}
 
 ## 🧠 Pipeline Architecture
 
-```
+```text
 Input (topic/url/doc)
-       │
-       ▼
-┌─────────────────┐
-│  ContentExtractor│  ← BeautifulSoup, PyMuPDF, python-docx
-│  (or Groq research│
-└────────┬────────┘
+      │
+      ▼
+┌───────────────────┐
+│ ContentExtractor  │  ← BeautifulSoup, PyMuPDF, python-docx
+│ (or Groq research)│
+└────────┬──────────┘
          │ raw text
          ▼
-┌─────────────────┐
-│   RAGService    │  ← chunk → embed (sentence-transformers)
-│   FAISS Index   │          → FAISS IndexFlatIP
-└────────┬────────┘
+┌───────────────────┐
+│    RAGService     │  ← chunk → embed (sentence-transformers)
+│    FAISS Index    │     → FAISS IndexFlatIP
+└────────┬──────────┘
          │ relevant chunks
          ▼
-┌─────────────────┐
-│  PlannerAgent   │  ← multi-query retrieval, context enrichment
-└────────┬────────┘
+┌───────────────────┐
+│   PlannerAgent    │  ← multi-query retrieval, context enrichment
+└────────┬──────────┘
          │ enriched context
          ▼
-┌─────────────────┐
-│  ScriptAgent    │  ← Groq LLaMA 3.3 70B, style/tone/persona prompts
-│  (Groq LLM)    │
-└────────┬────────┘
+┌───────────────────┐
+│    ScriptAgent    │  ← Groq LLaMA 3.3 70B
+│    (Groq LLM)     │     style/tone/persona prompts
+└────────┬──────────┘
          │ HOST/GUEST script
          ▼
-┌─────────────────┐
-│   VoiceAgent    │  ← parse segments → gTTS/ElevenLabs → pydub merge
-│   TTSService    │
-└────────┬────────┘
+┌───────────────────┐
+│    VoiceAgent     │  ← parse segments → gTTS/ElevenLabs → pydub
+│    TTSService     │     audio merge
+└────────┬──────────┘
          │ .mp3 file
          ▼
-     Audio Output + Metadata + Quality Score
+  Audio Output + Metadata + Quality Score
 ```
 
 ---
@@ -245,10 +248,10 @@ Input (topic/url/doc)
 
 ## 🔐 Security Notes
 
-- API keys are read from environment variables only — never hardcoded
-- File uploads are validated by MIME type before processing
-- Job manager uses thread locks for safe concurrent access
-- Rate limiting can be added via `slowapi` middleware (see `main.py`)
+- API keys are read from environment variables only — never hardcoded.
+- File uploads are validated by MIME type before processing.
+- Job manager uses thread locks for safe concurrent access.
+- Rate limiting can be added via `slowapi` middleware.
 
 ---
 
@@ -257,8 +260,9 @@ Input (topic/url/doc)
 ### Backend → Render / Railway
 
 ```bash
-# render.yaml (already included)
-# Set env vars in dashboard: GROQ_API_KEY, TTS_ENGINE
+# Set environment variables in the dashboard:
+GROQ_API_KEY=your_groq_api_key
+TTS_ENGINE=gtts
 ```
 
 ### Frontend → Vercel
@@ -267,15 +271,23 @@ Input (topic/url/doc)
 cd frontend
 npm run build
 vercel --prod
-# Set VITE_API_BASE=https://your-backend.onrender.com/api/v1
+
+# Set VITE_API_BASE to your deployed backend API:
+# https://your-backend.onrender.com/api/v1
 ```
+
+**Live Application:** [PodGen AI](https://podgen-ai.vercel.app/)
 
 ### Backend → AWS ECS
 
 ```bash
 docker build -t podgen-backend ./backend
-docker tag podgen-backend:latest <aws-account>.dkr.ecr.<region>.amazonaws.com/podgen-backend
-docker push <aws-account>.dkr.ecr.<region>.amazonaws.com/podgen-backend
+
+docker tag podgen-backend:latest \
+ <aws-account>.dkr.ecr.<region>.amazonaws.com/podgen-backend
+
+docker push \
+ <aws-account>.dkr.ecr.<region>.amazonaws.com/podgen-backend
 ```
 
 ---
@@ -291,6 +303,7 @@ Or run a quick smoke test:
 
 ```bash
 cd backend
+
 python -c "
 from services.groq_service import GroqService
 g = GroqService()
@@ -316,13 +329,21 @@ print(g.research_topic('quantum computing', 'general')[:200])
 
 ## 🤝 Contributing
 
-1. Fork the repo
+1. Fork the repository.
 2. Create a feature branch: `git checkout -b feat/my-feature`
 3. Commit: `git commit -m 'feat: add my feature'`
-4. Push and open a PR
+4. Push and open a PR.
 
 ---
 
 ## 📄 License
 
 MIT © 2025 PodGen AI
+
+---
+
+<p align="center">
+  <b>Built with ❤️ using AI</b>
+  <br/>
+  <a href="https://podgen-ai.vercel.app/">🚀 Try PodGen AI Live</a>
+</p>
